@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A Kubernetes assistant that refuses when it can't be sure, by Anju Priya Manam</title>
+<meta name="description" content="The design of a question answering system for the Kubernetes documentation that checks its own answers and refuses when the sources fall short.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0f10">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="nav"><nav data-glass="tabs" aria-label="Main"><a href="../#work">Work</a><a href="../#skills">Skills</a><a href="../#experience">Experience</a><a class="m" href="mailto:anjupriyamanam@gmail.com">Email</a></nav></div>
+<main id="main">
+<div class="w story"><div class="top"><p class="meta">In progress</p><h1>A Kubernetes assistant that refuses when it can't be sure</h1><p class="lead">It answers questions from the official documentation, for the version you run. This is the story of how it is designed. Measured results are still to come.</p></div>
+<dl class="facts"><div><dt>Search and data</dt><dd>Postgres, Kafka</dd></div><div><dt>Models</dt><dd>Hosted on Groq</dd></div><div><dt>Release and tracking</dt><dd>GitHub Actions, Langfuse, Grafana</dd></div><div><dt>Hosting</dt><dd>Vercel, Render, Neon, AWS EKS with Terraform</dd></div></dl>
+
+<div class="ch"><h2>A right answer can be wrong</h2><div class="t"><p>Kubernetes changes with every version. An answer that is right for one version can break a cluster running another. A chatbot that ignores this will sound sure and be wrong.</p><p>So you pick your version before you ask. And when the documentation doesn't hold the answer, the assistant says so. Try both.</p></div>
+<div class="wide"><div class="panel" data-glass="panel"><div class="demo"><div class="top"><span class="q" id="kv">Kubernetes version</span><div class="tabs" role="tablist" aria-labelledby="kv" data-glass="tabs"><span class="ind"></span><button role="tab" data-v="1.24" aria-selected="false">1.24</button><button role="tab" data-v="1.25" aria-selected="true">1.25</button></div></div><div class="ask"><button data-q="p" aria-pressed="true">Can I use PodSecurityPolicy?</button><button data-q="c" aria-pressed="false">What will our cluster cost next month?</button></div><div class="out" aria-live="polite"><p class="st"></p><p class="a"></p><div class="src"><p></p><ul></ul></div></div></div></div><p class="note">Example answers I wrote to show how it should behave. Not live output.</p></div></div>
+
+<div class="ch"><h2>From question to answer</h2><div class="t"><ol class="steps"><li><div><b>Split the documentation</b>Each page is cut into small sections, and each section is labelled with the versions it belongs to.</div></li><li><div><b>Search in two ways</b>It looks for exact words and for meaning, only in your version. A small ranking model then picks the best five sections.</div></li><li><div><b>Write from those five</b>One model writes the answer using nothing else, and cites a source for every statement.</div></li><li><div><b>Check the answer</b>A second model checks that the sources really support it.</div></li><li><div><b>Try once more, then refuse</b>If support is weak, it searches more widely and tries again. If that fails too, it refuses and shows the closest sections.</div></li></ol></div></div>
+
+<div class="ch"><h2>Keeping up with the documentation</h2><div class="t"><p>Documentation changes all the time, and reprocessing everything for one edited page is wasteful. The system watches for changes and sends a Kafka message for each changed page, so only the changed sections are processed again.</p></div></div>
+
+<div class="ch"><h2>No release without a test</h2><div class="t"><p>This is what sets the project apart. A small change to a prompt, a model or the search can quietly make answers worse.</p><p>So every change is tested on a fixed set of questions first. Flip the switches to see what the gate decides.</p></div>
+<div class="wide panel gate" data-glass="panel"><div class="sws"><div class="sw"><button role="switch" aria-checked="true" aria-label="As accurate as before" data-k="acc" data-glass="switch"><span class="thumb"></span></button><span>As accurate as before</span></div><div class="sw"><button role="switch" aria-checked="true" aria-label="As fast as before" data-k="speed" data-glass="switch"><span class="thumb"></span></button><span>As fast as before</span></div><div class="sw"><button role="switch" aria-checked="true" aria-label="No more expensive to run" data-k="cost" data-glass="switch"><span class="thumb"></span></button><span>No more expensive to run</span></div></div><div aria-live="polite"><p class="res"></p><p></p></div></div></div>
+
+<div class="ch"><h2>Breaking it on purpose</h2><div class="t"><p>Langfuse and Grafana track answer quality, speed, errors and usage, so I can see what the system is doing and why.</p><p>A free public demo will run on Vercel, Render and Neon. The full system runs on AWS EKS, created with Terraform for short sessions: load it, break it, record how it recovers, then shut it down to save money.</p></div></div>
+
+<div class="ch"><h2>What is still to come</h2><div class="t"><ul><li>The live demo</li><li>A public page of measured results</li><li>A recording of the failure test</li><li>Written reasons for the main decisions</li></ul></div></div>
+<div class="nx"><p class="q">Next story</p><h2>Finding brain tumours when an MRI scan is missing</h2><a class="b" data-glass="button" href="../brain-mri/"><span>Read the full story</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
+</main>
+<footer><div class="w">Glass effects: <a href="https://github.com/uixninja/tactile-glass-ui">Tactile Glass UI</a> by uixNinja, MIT licence.</div></footer>
+<script src="../vendor/tactile-glass-engine.js"></script><script src="../site.js"></script><script src="../glass.js"></script>
+</body></html>
