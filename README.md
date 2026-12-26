@@ -2,11 +2,8 @@
 
 My portfolio site: https://anjupriya12.github.io
 
-A static site with no build step. Push to `main` to update it.
+One static page, `index.html`, with no build step. Push to `main` to update it.
 
-- `index.html`: all the text and styles
-- `brain.js`: the 3D brain that turns with the mouse
-- `page.js`: the other models, scan scores and mouse effects
-- `brain.webp`: still picture shown where 3D is not available
+## Images
 
-To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
+The MRI images (`*.webp`) are adapted from the [Medical Segmentation Decathlon](http://medicaldecathlon.com/), Task01 BrainTumour (BraTS), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were cropped, rotated and enlarged, and are shared under the same licence.
