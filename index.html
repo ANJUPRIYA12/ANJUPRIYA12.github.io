@@ -1,336 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anju Priya Manam, backend engineer</title>
-<meta name="description" content="Backend software engineer in Chennai. Java, Spring Boot, Kafka, MySQL, Kubernetes and Terraform on AWS.">
-<meta property="og:title" content="Anju Priya Manam, backend engineer">
-<meta property="og:description" content="Java and Spring Boot microservices, Kafka messaging, and services running on AWS.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234a0f1c'/%3E%3Cpath d='M4 12h6v8H4zM13 12h6v8h-6z' fill='%23b9d3c2'/%3E%3Cpath d='M22 12h6v8h-6z' fill='%23f2c230'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<html lang="en"><head><meta charset="utf-8">
+<title>Anju Priya Manam, AI engineer</title>
+<meta name="description" content="AI engineer. I build language and image models into systems, and I measure how well they work.">
+<meta name="claude:search" content="Portfolio of an AI engineer. A black and white page with a 3D brain that turns with the mouse, a moving model of a question answering assistant, and an MRI experiment where pointing at a scan shows the measured result.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
-:root{
-  color-scheme:light dark;
-  --celadon:light-dark(#b9d3c2,#2c1016);
-  --page:light-dark(#fff,#1f0a0f);
-  --ink:light-dark(#4a0f1c,#d5e6db);
-  --text:light-dark(#38141c,#dbe5de);
-  --quiet:light-dark(#6d4650,#b3a5a8);
-  --rule:light-dark(#4a0f1c33,#d5e6db33);
-  --panel:light-dark(#4a0f1c,#4a0f1c);
-  --yellow:#f2c230;
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f3f3f3;--ink:#000;--quiet:#555;--line:#cfcfcf;--red:#d9321f;--green:#1a6b3e;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--page);color:var(--text);font:400 18px/1.55 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.55 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
-h1,h2{font-stretch:125%;font-weight:700;line-height:1.05;color:var(--ink);text-wrap:balance}
-h1{font-size:clamp(38px,6.6vw,92px);letter-spacing:-.02em}
-h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.01em}
-h3{font-size:23px;line-height:1.2;font-weight:700;color:var(--ink)}
-p{max-width:64ch}
-a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:3px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.skip{position:absolute;left:-999px}
-.skip:focus{left:16px;top:8px;background:var(--page);padding:10px 16px;z-index:9}
-.wrap{padding-inline:max(16px,5vw,calc((100vw - 1240px)/2))}
-
-/* opening */
-header{background:var(--celadon);padding-bottom:clamp(28px,3.4vw,48px)}
-nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:12px}
-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
-nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding-top:clamp(16px,2.6vw,40px)}
-.intro h1{grid-column:1/-1}
-.intro p{font-size:clamp(20px,1.9vw,25px);line-height:1.35;max-width:36em}
-.links{display:flex;flex-wrap:wrap;gap:12px}
-.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);font-weight:600;text-decoration:none}
-.links a:first-child{background:var(--ink);color:var(--page)}
-.links a:hover{text-decoration:underline}
-
-/* working model */
-.model{background:var(--panel);color:#e6efe9;padding-block:clamp(28px,3.4vw,48px)}
-.model h2{color:#fff}
-.model :focus-visible{outline-color:var(--yellow)}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end}
-.flow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,2.1fr) minmax(0,1.05fr) minmax(0,1.25fr);gap:0 44px;margin-top:32px;grid-template-rows:auto 104px auto auto}
-.stop{display:grid;grid-template-rows:subgrid;grid-row:span 4;position:relative;row-gap:8px}
-.stop+.stop .stage::before{content:"";position:absolute;left:-44px;width:44px;top:calc(50% - 2px);height:4px;background:#b9d3c2}
-.stop h3{color:#fff}
-.stage{display:grid;align-content:center;position:relative}
-.stop p{font-size:16px;line-height:1.45;color:#d3bfc4;padding-top:4px}
-button{font:600 17px/1.2 "Anek Latin",system-ui,sans-serif;min-height:52px;width:100%;padding:8px 14px;border:0;border-radius:0;cursor:pointer;background:var(--yellow);color:#38141c}
-button:hover{background:#ffd85c}
-button:active{transform:translateY(2px)}
-#toggle{background:#b9d3c2}#toggle:hover{background:#d3e6d9}
-#log{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-#log li{height:64px;display:grid;place-items:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;border:2px solid #a8717d;color:#dcc4ca}
-#log li.wait{background:var(--yellow);border-color:var(--yellow);color:#38141c}
-#log li.none{border-style:dashed;border-color:#8d5561}
-@media(forced-colors:active){button{border:2px solid}#log li.wait{border-width:5px}}
-.stop p.state{color:#fff;font-weight:600;font-size:17px;padding:0;font-variant-numeric:tabular-nums}
-#rows{border:2px solid #b9d3c2}
-#rows li{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
-#rows li+li{border-top:1px solid #8d5561}
-#rows li:first-child{background:#b9d3c2;color:#38141c;font-weight:600}
-.dot{position:absolute;left:0;top:0;width:22px;height:22px;background:var(--yellow);z-index:5;pointer-events:none}
-.fine{margin-top:22px;font-size:16px;color:#d3bfc4}
-
-/* sections */
-main>section{padding-block:clamp(48px,6.4vw,96px)}
-.tint{background:var(--celadon)}
-.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;padding-block:28px;border-top:2px solid var(--ink)}
-h2+.role{margin-top:32px}
-.role p.when{color:var(--quiet);font-size:17px}
-.role ul{display:grid;gap:10px}
-.role li{max-width:66ch;padding-left:22px;position:relative}
-.role li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--ink)}
-.mri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 56px;align-items:center;margin-top:32px}
-.mri>div{display:grid;gap:14px}
-.mri h3{font-size:clamp(24px,2.3vw,31px)}
-.now{display:inline-block;justify-self:start;background:var(--yellow);color:#38141c;font-weight:600;padding:4px 12px}
-figure svg{display:block;width:100%;height:auto}
-figcaption{font-size:16px;color:var(--ink);margin-top:12px}
-svg text{font:600 17px "Anek Latin",system-ui,sans-serif;fill:var(--ink)}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:56px}
-.pair article{border-top:2px solid var(--ink);padding-top:22px;display:grid;gap:10px;align-content:start}
-.pair small{font-size:16px;color:light-dark(#5a2a35,#b3a5a8)}
-dl.skills{margin-top:28px}
-.skills>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 48px;padding-block:16px;border-top:1px solid var(--rule)}
-.skills>div:first-child{border-top:2px solid var(--ink)}
-dt{color:var(--quiet)}
-.skills dd{font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:600;color:var(--ink)}
-.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 48px;margin-top:clamp(48px,5vw,72px)}
-.study li{padding-block:14px;border-top:1px solid var(--rule)}
-.study li:first-child{border-top:2px solid var(--ink)}
-.study b{color:var(--ink);font-size:20px;display:block;line-height:1.3}
-footer{background:var(--panel);color:#e6efe9;padding-block:clamp(44px,5.4vw,80px)}
-footer h2{color:#fff}
-footer .end{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px 48px;align-items:end}
-footer p{margin-top:12px;font-size:20px}
-footer .links a{border-color:#b9d3c2;color:#fff}
-footer .links a:first-child{background:#b9d3c2;color:#38141c}
-footer :focus-visible{outline-color:var(--yellow)}
-
-@media(max-width:900px){
-  .intro,.lead,.mri,.role,.skills>div,.study,footer .end{grid-template-columns:minmax(0,1fr)}
-  .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;gap:32px 28px}
-  .stop{display:flex;flex-direction:column;grid-row:auto}
-  .stop+.stop .stage::before{display:none}
-  #log li{height:48px}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(50px,7.4vw,108px);line-height:.98;letter-spacing:-.035em}
+h2{font-size:clamp(34px,4.2vw,56px);line-height:1.06;letter-spacing:-.025em}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.w{width:min(1248px,100% - 48px);margin-inline:auto}
+.q{color:var(--quiet)}
+section{padding-block:clamp(44px,5vw,76px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+header .w{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:24px}
+header a{text-decoration:none;font-size:17px;display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;gap:32px}
+nav a{background:linear-gradient(#000,#000) 0 calc(100% - 9px)/0 2px no-repeat;transition:background-size .25s}
+nav a:hover,nav a.on{background-size:100% 2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;min-height:min(760px,100vh - 72px);padding-block:24px 56px;gap:24px}
+.hero p{font-size:clamp(20px,1.8vw,25px);line-height:1.4;max-width:23em;margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.b{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid #000;font-weight:600;font-size:18px;text-decoration:none;transition:background .18s,color .18s}
+.b.s,.b:hover{background:#000;color:#fff}.b.s:hover{background:var(--bg);color:#000}
+#brain{position:relative;aspect-ratio:760/623;touch-action:pan-y;cursor:grab;margin-right:-5%}
+#brain img,#brain canvas{position:absolute;inset:0;width:100%;height:100%}
+#brain canvas{opacity:0}#brain.gl canvas{opacity:1}#brain.gl img{visibility:hidden}
+.head{display:grid;gap:20px;max-width:900px}
+.head p:not(.tag){max-width:36em;font-size:21px;line-height:1.5}
+.tag{font-size:17px;color:var(--quiet)}
+/* assistant */
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:56px;align-items:center}
+.ask li{border-top:1px solid var(--line)}.ask li:last-child{border-bottom:1px solid var(--line)}
+.ask button{display:block;width:100%;padding:18px 20px;transition:background .25s,color .25s,padding .3s var(--ease)}
+.ask b{font-weight:600;font-size:22px;display:block;line-height:1.3}
+.ask button span{font-size:17px;line-height:1.45;color:var(--quiet);display:block;margin-top:4px}
+.ask button.on{background:#000;color:#fff;padding-left:28px}.ask button.on span{color:#cfcfcf}
+.stage{height:460px;perspective:1300px;position:relative;overflow:clip;overflow-clip-margin:60px}
+.world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,-14deg)) rotateY(var(--ry,-30deg));transition:transform .25s ease-out}
+.sheet{position:absolute;left:50%;top:50%;width:150px;height:196px;margin:-98px -75px;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.sheet i{position:absolute;inset:0;border:1px solid #bbb;transition:background .5s,border-color .5s,opacity .5s;background:#fff}
+.sheet i:first-child{background:#b9b9b9;transform:translateZ(-9px)}
+.sheet .e1{left:auto;right:0;width:9px;border:0;background:#8d8d8d;transform-origin:100% 50%;transform:rotateY(-90deg) translateX(0)}
+.sheet .e2{left:0;right:auto;width:9px;border:0;background:#8d8d8d;transform-origin:0 50%;transform:rotateY(90deg)}
+.sheet .e3{bottom:auto;height:9px;border:0;background:#dedede;transform-origin:50% 0;transform:rotateX(-90deg)}
+.sheet .f{padding:20px 18px;display:grid;gap:9px;align-content:start}
+.sheet .f u{height:6px;background:#c9c9c9;transition:background .5s}.sheet .f u:first-child{height:11px;width:55%;background:#777;margin-bottom:5px}.sheet .f u:nth-child(4),.sheet .f u:nth-child(7){width:70%}
+.sheet.k .f{background:#000;border-color:#000}.sheet.k .f u{background:#777}.sheet.k .f u:first-child{background:#fff}
+.sheet.g .f{background:var(--green);border-color:var(--green)}.sheet.g .f u{background:#8fbda3}.sheet.g .f u:first-child{background:#fff}
+.sheet.r .f{background:var(--red);border-color:var(--red)}.sheet.r .f u{background:#f3a89f}.sheet.r .f u:first-child{background:#fff}
+.sheet.d i{opacity:.28}.sheet.h i{opacity:0}
+.sheet .bad{background:var(--red)!important}
+.cap{min-height:1.6em;text-align:center;font-size:17px;color:var(--quiet)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:64px}
+.facts p{font-size:17px;line-height:1.5;color:var(--quiet);margin-top:8px}
+.facts h3{font-size:20px}
+/* scans */
+.scans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,44px);margin-top:56px;perspective:1500px}
+.scan{display:block;text-align:center}
+.scan .slab{display:block;position:relative;aspect-ratio:5/6;transform-style:preserve-3d;transform:rotateX(var(--sx,4deg)) rotateY(var(--sy,-22deg));transition:transform .5s var(--ease)}
+.slab canvas,.slab i{position:absolute;inset:0;width:100%;height:100%}
+.slab canvas{background:#0b0b0b;transition:opacity .35s;backface-visibility:hidden}
+.slab i{background:#7d7d7d;transition:opacity .35s}
+.slab .bk{transform:translateZ(-22px)}
+.slab .l{width:22px;transform-origin:0 50%;transform:rotateY(90deg);background:#3a3a3a}
+.slab .r{left:auto;width:22px;transform-origin:100% 50%;transform:rotateY(-90deg);background:#3a3a3a}
+.slab .t{height:22px;transform-origin:50% 0;transform:rotateX(-90deg);background:#a5a5a5}
+.slab .o{background:none;border:2px dashed #888;opacity:0}
+.scan[aria-pressed=true] .slab{transform:rotateX(var(--sx,4deg)) rotateY(var(--sy,-22deg)) translateZ(-60px)}
+.scan[aria-pressed=true] canvas,.scan[aria-pressed=true] i{opacity:0}.scan[aria-pressed=true] .o{opacity:1}
+.scan em{font-style:normal;display:block;margin-top:26px;font-weight:600;font-size:20px;line-height:1.25}
+.scan small{display:block;font-size:16px;color:var(--quiet)}
+.scan[aria-pressed=true] small{color:var(--red);font-weight:600}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:56px;align-items:center}
+.res h3{font-size:clamp(24px,2.5vw,32px);line-height:1.2;min-height:3.6em;display:flex;align-items:center}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:end}
+.bar+.bar{margin-top:20px}
+.bar span{font-size:18px}.bar b{font-size:36px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.bar div{grid-column:1/-1;height:20px;background:#dcdcdc;margin-top:8px}
+.bar div i{display:block;height:100%;background:#8a8a8a;transform-origin:0 50%;transition:width .6s var(--ease)}
+.bar.n div i{background:#000}
+.all{margin-top:20px;min-height:44px;text-decoration:underline;text-underline-offset:.22em;font-size:18px}
+/* more */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:48px}
+.two canvas{width:100%;height:300px;display:block;margin-bottom:20px;touch-action:pan-y}
+.two p{margin-top:10px;color:var(--quiet);max-width:34em}
+.rows{margin:48px -20px 0;border-bottom:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;padding:24px 20px;border-top:1px solid var(--line);transition:background .18s,color .18s}
+.rows span{color:var(--quiet);transition:color .18s}
+@media(hover:hover){.rows li:hover{background:#000;color:#fff}.rows li:hover span{color:#d6d6d6}}
+.xp li{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr)}
+.contact a.mail{font-size:clamp(23px,4.6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.15;display:inline-block;margin-top:28px}
+#contact{padding-bottom:110px}
+@media(max-width:860px){
+ body{font-size:18px}nav{gap:18px}nav a{font-size:16px}header .nm{display:none}header .w{min-height:60px}
+ .hero{grid-template-columns:1fr;min-height:0;padding-top:16px}#brain{order:-1;margin:0 auto;width:min(100%,460px)}
+ .ask,.res,.facts,.two{grid-template-columns:1fr}.ask{gap:12px}.stage{height:320px;order:-1}.world{scale:.68}.ask .m{order:-1}
+ .rows li,.xp li{grid-template-columns:1fr}.scan em{font-size:16px;margin-top:16px;min-height:2.5em}.scan small{font-size:14px;line-height:1.3}
+ .head p:not(.tag){font-size:19px}.two canvas{height:240px}
 }
-@media(max-width:600px){
-  body{font-size:17px}
-  .pair{grid-template-columns:minmax(0,1fr)}
-  nav{gap:0 20px}
-  #log{gap:3px}#log li{font-size:14px;height:44px}#log.big li{font-size:12px;border-width:1px}
-  .flow{grid-template-columns:minmax(0,1fr);gap:36px}
-  .stop+.stop::before{content:"";position:absolute;left:24px;top:-30px;width:4px;height:24px;background:#b9d3c2}
-  svg text{font-size:27px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <div class="intro">
-    <h1>Anju Priya Manam</h1>
-    <p>Backend software engineer in Chennai. I build Java and Spring Boot microservices that talk over Kafka and run on AWS. Two years' experience, currently a Systems Engineer at Tata Consultancy Services.</p>
-    <div class="links"><a href="https://www.linkedin.com/in/anju-priya-manam">LinkedIn</a><a href="https://github.com/ANJUPRIYA12">GitHub</a></div>
-  </div>
-</header>
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><a class="nm" href="#top"><b>Anju Priya Manam</b></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<main id="top">
+<div class="w hero"><div><h1>Anju Priya Manam</h1><p>AI engineer. I build language and image models into systems, and I measure how well they work.</p><p class="q" style="font-size:18px;margin-top:16px">Claude Certified Developer - Foundations. Systems Engineer at Tata Consultancy Services.</p><div class="btns"><a class="b s" href="mailto:anjupriyamanam@gmail.com">Email me</a><a class="b" href="https://www.linkedin.com/in/anjupriyamanam/">View LinkedIn</a></div></div>
+<div id="brain" role="img" aria-label="A 3D model of a human brain that turns with the mouse"><img src="brain.webp" alt=""></div></div>
 
-<main id="main">
-<section class="model wrap" aria-labelledby="mh">
-  <div class="lead">
-    <h2 id="mh">Stop the consumer. No order gets lost.</h2>
-    <p>This is the kind of event-driven system I work on, small enough to play with. Send some orders, stop the consumer, then start it again and watch the queue drain.</p>
-  </div>
-  <div class="flow">
-    <div class="stop"><h3>REST API</h3><div class="stage"><button id="send" type="button">Send an order</button></div><p class="state" id="sent"></p><p>I write the OpenAPI specs that document these endpoints.</p></div>
-    <div class="stop"><h3>Kafka topic</h3><div class="stage"><ol id="log" aria-hidden="true"></ol></div><p class="state" id="waiting"></p><p>Messages wait here in order, so the services on each side never have to be up at the same time.</p></div>
-    <div class="stop"><h3>Spring Boot consumer</h3><div class="stage"><button id="toggle" type="button">Stop consumer</button></div><p class="state" id="running"></p><p>I package services in containers and deploy them on Amazon EKS.</p></div>
-    <div class="stop"><h3>MySQL</h3><div class="stage"><ol id="rows" aria-label="Latest saved orders"></ol></div><p class="state">Newest first</p><p>I connect each service to its relational data.</p></div>
-  </div>
-  <p class="fine">A simplified model that runs in your browser. It isn't a client's system.</p>
-  <p class="skip" role="status" id="say"></p>
-</section>
+<section id="work"><div class="w"><div class="head"><p class="tag">In progress</p><h2>A Kubernetes assistant that refuses to answer when its sources fall short</h2><p>Ask it about the Kubernetes version you run. It answers only from the official documentation, and says where each answer came from.</p></div>
+<div class="ask"><ol id="steps"></ol><div class="m"><div class="stage" id="stage" aria-hidden="true"><div class="world" id="world"></div></div><p class="cap" id="cap"></p></div></div>
+<div class="facts"><div><h3>Tested before release</h3><p>Fixed questions run against every new version. It is blocked if it is less accurate, slower or more expensive.</p></div><div><h3>Released with care</h3><p>A new version gets 20% of the traffic first, and rolls back automatically if it does worse.</p></div><div><h3>Built with</h3><p>Kafka, Postgres, Groq, GitHub Actions, Langfuse, Grafana, AWS EKS and Terraform. Live demo and measured results still to come.</p></div></div></div></section>
 
-<section class="wrap" id="experience">
-  <h2>Experience</h2>
-  <article class="role">
-    <div><h3>Systems Engineer, Tata Consultancy Services</h3><p class="when">Chennai, July 2025 to present</p></div>
-    <ul>
-      <li>Design and build Spring Boot microservices for enterprise applications, working independently on assigned features.</li>
-      <li>Develop Kafka messaging that connects distributed, event-driven systems.</li>
-      <li>Connect services to MySQL and deploy them in containers on Amazon EKS for high availability.</li>
-      <li>Automate infrastructure with Terraform and maintain the CI/CD pipelines in GitLab CI.</li>
-      <li>Write and maintain OpenAPI (Swagger) specifications for internal and external API users.</li>
-    </ul>
-  </article>
-  <article class="role">
-    <div><h3>ABAP Developer, Accenture</h3><p class="when">Hyderabad, June 2024 to July 2025</p></div>
-    <ul>
-      <li>Built and customised Smart Forms, Adobe Forms and interactive ALV reports across several SAP modules.</li>
-      <li>Debugged and improved standard and custom ABAP programs to fix production and performance issues.</li>
-    </ul>
-  </article>
-  <article class="role">
-    <div><h3>Trainee Programmer, AstraGen</h3><p class="when">Internship in Vijayawada, December 2023 to April 2024</p></div>
-    <ul><li>Developed Flutter and Dart applications backed by MySQL and REST services on AWS.</li></ul>
-  </article>
-</section>
+<section><div class="w"><div class="head"><h2>Finding brain tumours when an MRI scan is missing</h2><p>A model that outlines tumours normally needs four types of MRI scan. I hid scans at random while training one, so it copes when a type is missing. Pick a scan to take it away.</p></div>
+<div class="scans" id="scans"></div>
+<div class="res" aria-live="polite"><div><h3 id="say"></h3><button class="all" id="all">Put all four scans back</button></div><div id="bars"><div class="bar"><span>Normal training</span><b></b><div><i></i></div></div><div class="bar n"><span>Trained with scans hidden at random</span><b></b><div><i></i></div></div><p class="q" style="font-size:16px;margin-top:16px">Dice score, averaged over 15 test scans. 1 means a perfect match with the expert outline.</p></div></div>
+<div class="facts"><div><h3>How it was built</h3><p>A U-Net in PyTorch, trained on 100 scans from the Medical Segmentation Decathlon. The technique is known as modality dropout.</p></div><div><h3>Limits</h3><p>One training run per model, half-size slices, and the whole tumour only. It is a learning project, not a diagnostic tool.</p></div><div><h3>See the work</h3><p><a href="https://github.com/ANJUPRIYA12/brain_mri_segementation" style="color:#000">Notebooks and report on GitHub</a>. The scans above are drawings, not patient images.</p></div></div></div></section>
 
-<section class="tint wrap" id="projects">
-  <h2>Projects</h2>
-  <article class="mri">
-    <div>
-      <span class="now">In progress</span>
-      <h3>Brain MRI segmentation with a U-Net built from scratch</h3>
-      <p>I'm writing the U-Net model myself in Python instead of loading a ready-made one. It will take an MRI slice and label each pixel, so a region of the brain can be outlined automatically.</p>
-      <p>I'll add results here once the model is trained and tested.</p>
-    </div>
-    <figure>
-      <svg id="unet" viewBox="0 0 760 430" role="img" aria-label="U-Net diagram. An MRI slice is shrunk through four steps while channels grow from 64 to 1024, then enlarged back through four steps to a labelled mask. Skip connections join matching steps on each side."></svg>
-      <figcaption>An illustration, not output from my model. This is the standard U-Net shape. Numbers are feature channels, and the dotted lines carry fine detail across.</figcaption>
-    </figure>
-  </article>
-  <div class="pair">
-    <article>
-      <h3>Web-Based Eligibility System for Government Programs</h3>
-      <small>IEEE publication, co-author. International Conference on Smart Data Intelligence (ICSMDI), Trichy, 2023</small>
-      <p>One platform, built with Flutter and SQL, where citizens can find out which government assistance programs they qualify for.</p>
-    </article>
-    <article>
-      <h3>Rainfall prediction with machine learning</h3>
-      <small>Python and XGBoost</small>
-      <p>A classifier trained on historical weather data. It reached an F1-score of 0.84, an 18% improvement over a baseline logistic regression model.</p>
-    </article>
-  </div>
-</section>
+<section><div class="w"><h2>More projects</h2><div class="two"><article><canvas id="rain" aria-hidden="true"></canvas><h3>Predicting rainfall</h3><p>An XGBoost model with an F1 score of 0.84, an 18% improvement over a logistic regression baseline.</p></article><article><canvas id="match" aria-hidden="true"></canvas><h3>Matching people to what they qualify for</h3><p>An eligibility system built with Flutter and SQL. I co-authored the IEEE paper, presented at ICSMDI 2023 in Trichy.</p></article></div></div></section>
 
-<section class="wrap" id="skills">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <div><dt>Languages</dt><dd>Java, Python, SQL, ABAP, Dart</dd></div>
-    <div><dt>Frameworks</dt><dd>Spring Boot, Angular, Flutter</dd></div>
-    <div><dt>Architecture and APIs</dt><dd>Microservices, REST, Kafka, OpenAPI (Swagger), JSON, YAML</dd></div>
-    <div><dt>Databases</dt><dd>MySQL</dd></div>
-    <div><dt>Cloud and DevOps</dt><dd>AWS, Amazon EKS, Kubernetes, Docker, Terraform, GitLab CI</dd></div>
-    <div><dt>Machine learning</dt><dd>XGBoost, U-Net (in progress)</dd></div>
-    <div><dt>Foundations</dt><dd>Object-oriented programming, data structures and algorithms</dd></div>
-  </dl>
-  <div class="study">
-    <h2>Education and certifications</h2>
-    <ul>
-      <li><b>B.Tech in Information Technology</b>Velagapudi Ramakrishna Siddhartha Engineering College, 2024, CGPA 8.7</li>
-      <li><b>Claude foundation certification</b></li>
-      <li><b>Programming Essentials in Python</b>Cisco</li>
-      <li><b>Data Analytics with Python</b>NPTEL</li>
-    </ul>
-  </div>
-</section>
+<section id="skills"><div class="w"><h2>AI skills</h2><ul class="rows"><li><h3>Machine learning</h3><span>PyTorch, U-Net, image segmentation, modality dropout, XGBoost</span></li><li><h3>Language model systems, in progress</h3><span>Document search by words and meaning, cited answers, answer checking, release tests</span></li><li><h3>Model evaluation</h3><span>Patient-level splits, Dice and F1 scores, baselines, Wilcoxon tests</span></li><li><h3>Production engineering</h3><span>Python, Java, Spring Boot, Kafka, MySQL, Docker, Kubernetes, AWS EKS, Terraform, GitLab CI</span></li></ul></div></section>
+
+<section id="experience"><div class="w"><h2>Experience</h2><ul class="rows xp"><li><h3>Systems Engineer</h3><span>Tata Consultancy Services, Chennai</span><span>July 2025 to present</span></li><li><h3>ABAP Developer</h3><span>Accenture, Hyderabad</span><span>June 2024 to July 2025</span></li><li><h3>Trainee Programmer, internship</h3><span>AstraGen, Vijayawada</span><span>Dec 2023 to April 2024</span></li></ul>
+<h2 style="margin-top:96px">Certificates and education</h2><ul class="rows xp"><li><h3>Claude Certified Developer - Foundations</h3><span><a href="https://www.credly.com/badges/7b9f995b-03e5-4d2d-88a7-402fdb1a055f">View the certificate on Credly</a></span><span>August 2026</span></li><li><h3>Programming Essentials in Python</h3><span>Cisco</span><span></span></li><li><h3>Data Analytics with Python</h3><span>NPTEL</span><span></span></li><li><h3>B.Tech in Information Technology</h3><span>Velagapudi Ramakrishna Siddhartha Engineering College, CGPA 8.7</span><span>2024</span></li></ul></div></section>
+
+<section id="contact" class="contact"><div class="w"><h2 style="font-size:clamp(24px,2.4vw,32px)">Get in touch</h2><a class="mail" href="mailto:anjupriyamanam@gmail.com">anjupriyamanam@gmail.com</a><div class="btns"><a class="b s" href="https://www.linkedin.com/in/anjupriyamanam/">View LinkedIn</a><a class="b" href="https://github.com/ANJUPRIYA12">View GitHub</a></div></div></section>
 </main>
-
-<footer class="wrap" id="contact">
-  <div class="end">
-    <div><h2>Hiring for a backend role?</h2><p>Message me on LinkedIn and tell me what you're building.</p></div>
-    <div class="links"><a href="https://www.linkedin.com/in/anju-priya-manam">Message me on LinkedIn</a><a href="https://github.com/ANJUPRIYA12">See my GitHub</a></div>
-  </div>
-</footer>
-
-<script>
-{
-const $ = id => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const SLOTS = 10, PACE = 1100;
-
-// The queue: orders are numbered, "saved" is how far the consumer has read.
-let sent = 5, saved = 2, running = true, busy = false, touched = false;
-
-function draw() {
-  const waiting = sent - saved;
-  const first = Math.max(1, sent - SLOTS + 1);
-  $('log').innerHTML = Array.from({length: SLOTS}, (_, i) => {
-    const n = first + i;
-    return n > sent ? '<li class="none"></li>' : `<li class="${n > saved ? 'wait' : ''}">${n}</li>`;
-  }).join('');
-  $('log').classList.toggle('big', sent > 99);
-  $('sent').textContent = `${sent} accepted`;
-  $('waiting').textContent = waiting ? `${waiting} waiting to be read` : 'Nothing waiting';
-  $('running').textContent = running ? 'Running' : 'Stopped';
-  $('toggle').textContent = running ? 'Stop consumer' : 'Start consumer';
-  $('rows').innerHTML = `<li><span>orders</span><span>${saved} rows</span></li>` +
-    [0, 1].map(i => `<li><span>Order ${saved - i}</span><span>saved</span></li>`).join('');
-}
-
-// Edges are 0 (left), .5 (centre) or 1 (right), so the dot never covers a button label.
-function fly(from, to, ms, a = .5, b = .5) {
-  if (calm.matches || !from || !to) return Promise.resolve();
-  const at = (e, k) => { const r = e.getBoundingClientRect(); return `translate(${r.left + scrollX + r.width * k - (k ? k === 1 ? 0 : 11 : 22)}px,${r.top + scrollY + r.height / 2 - 11}px)`; };
-  const dot = document.body.appendChild(Object.assign(document.createElement('i'), {className: 'dot'}));
-  return dot.animate([{transform: at(from, a)}, {transform: at(to, b)}], {duration: ms, easing: 'ease-in-out'})
-    .finished.catch(() => {}).then(() => dot.remove());
-}
-
-const cell = n => $('log').children[n - Math.max(1, sent - SLOTS + 1)];
-
-async function consume() {
-  if (busy || !running || saved >= sent) return;
-  busy = true;
-  const from = cell(saved + 1) || $('log').firstElementChild;
-  await fly(from, $('toggle'), 320, .5, 0);
-  await fly($('toggle'), $('rows'), 280, 1, 0);
-  saved++; busy = false; draw();
-  if (touched && saved === sent) $('say').textContent = `All ${saved} orders saved.`;
-}
-
-$('send').addEventListener('click', () => {
-  touched = true; sent++; draw();
-  fly($('send'), cell(sent), 260, 1, .5);
-  $('say').textContent = `Order ${sent} accepted. ${sent - saved} waiting.`;
-});
-$('toggle').addEventListener('click', () => {
-  touched = true; running = !running; draw();
-  $('say').textContent = running ? 'Consumer started.' : 'Consumer stopped. New orders will wait in Kafka.';
-});
-draw();
-setInterval(consume, PACE);
-
-// U-Net drawing: one bar per level, sized down as channels double.
-const ch = [64, 128, 256, 512], P = 'var(--ink)';
-let s = '';
-const bar = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-const H = [120, 82, 54, 34], Y = [30, 168, 264, 330], X = [134, 186, 238, 290], W = [16, 20, 26, 34];
-ch.forEach((c, i) => {
-  const l = X[i], r = 760 - l - W[i], mid = Y[i] + H[i] / 2;
-  s += `<path d="M${l + W[i]} ${mid}H${r}" stroke="${P}" stroke-width="2" stroke-dasharray="2 5"/>`;
-  s += bar(l, Y[i], W[i], H[i], P) + bar(r, Y[i], W[i], H[i], P);
-  const ty = Y[i] + H[i] - 2;
-  s += i ? `<text x="${l - 8}" y="${ty}" text-anchor="end">${c}</text><text x="${r + W[i] + 8}" y="${ty}">${c}</text>`
-         : `<text x="${l + W[i] + 8}" y="${ty}">${c}</text><text x="${r - 8}" y="${ty}" text-anchor="end">${c}</text>`;
-  const nx = i < 3 ? X[i + 1] + W[i + 1] / 2 : 350, ny = i < 3 ? Y[i + 1] : 390;
-  s += `<path d="M${l + W[i] / 2} ${Y[i] + H[i]}L${nx} ${ny}M${760 - nx} ${ny}L${r + W[i] / 2} ${Y[i] + H[i]}" stroke="${P}" stroke-width="3" fill="none"/>`;
-});
-s += `<rect x="340" y="388" width="80" height="22" fill="var(--yellow)" stroke="${P}" stroke-width="3"/>` + `<text x="428" y="406">1024</text>`;
-const brain = (x, mask) => `<g transform="translate(${x} 34)"><rect width="100" height="112" fill="#24080e"/>
-<path d="M50 10C24 10 12 32 12 58s14 44 38 44 38-18 38-44S76 10 50 10z" fill="${mask ? '#5b3a41' : '#9aa8a0'}"/>
-<path d="M50 18C30 18 20 36 20 58s10 36 30 36 30-14 30-36S70 18 50 18z" fill="${mask ? '#5b3a41' : '#d5dfd8'}"/>
-<path d="M50 18v76M44 46q-10-8-8 8t8 18M56 46q10-8 8 8t-8 18M26 44q8-2 8-12M74 44q-8-2-8-12M24 66q8 0 12 10M76 66q-8 0-12 10" fill="none" stroke="${mask ? '#7d5a61' : '#77877e'}" stroke-width="3"/>
-${mask ? '<path d="M58 32q14-4 16 10t-10 14-12-10 6-14z" fill="var(--yellow)"/>' : ''}</g>`;
-s += brain(10, 0) + brain(650, 1) + `<text x="10" y="24">MRI slice</text><text x="750" y="24" text-anchor="end">Labelled mask</text>`;
-$('unet').innerHTML = s;
-}
-</script>
-</body>
-</html>
+<script src="brain.js"></script>
+<script src="page.js"></script>
+</body></html>
